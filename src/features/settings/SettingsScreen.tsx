@@ -26,6 +26,14 @@ const themes = [
   { id: 'mist', label: '霧藍', icon: CloudFog },
   { id: 'sage', label: '鼠尾草綠', icon: Leaf },
 ] as const
+const buildTime = new Date(__BUILD_TIME__).toLocaleString('zh-TW', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+})
 const offlineDescriptions = {
   ready: 'App 已準備好，可離線開啟。',
   preparing: '正在準備離線內容，請保持網路連線。',
@@ -159,7 +167,11 @@ export function SettingsScreen({
         </div>
       </section>
       <footer className="settings-footer">
-        <span>書庫預覽版 · 0.2.0</span>
+        <span>書庫預覽版 · {__APP_VERSION__}</span>
+        <span>
+          建置於 {buildTime}
+          {__BUILD_COMMIT__ && ` · ${__BUILD_COMMIT__}`}
+        </span>
       </footer>
     </section>
   )

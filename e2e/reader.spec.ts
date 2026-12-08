@@ -68,7 +68,8 @@ for (const version of ['2.0', '3.0'] as const) {
     const host = (await page.locator('.epub-host').boundingBox())!
     await page.mouse.click(host.x + host.width / 2, host.y + host.height / 2)
     await expect(page.getByRole('button', { name: '返回書架' })).toBeVisible()
-    await page.getByRole('button', { name: '隱藏閱讀選單' }).click()
+    await page.mouse.click(host.x + host.width / 2, host.y + host.height / 2)
+    await expect(page.getByRole('button', { name: '返回書架' })).toBeHidden()
     const beforeTap = (await progress(page))!.location.cfi
     const viewport = page.viewportSize()!
     await page.mouse.click(viewport.width - 30, viewport.height / 2)

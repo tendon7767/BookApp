@@ -231,14 +231,6 @@ export function ReaderView({
       {(reader.controls || !reader.ready) && (
         <header className="reader-toolbar">
           <h1>{book.title}</h1>
-          <button
-            className="icon-button"
-            aria-label="隱藏閱讀選單"
-            onClick={() => reader.setControls(false)}
-            disabled={!reader.ready}
-          >
-            <X size={21} />
-          </button>
         </header>
       )}
       {reader.ready && (
