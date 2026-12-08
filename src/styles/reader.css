@@ -100,6 +100,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--text-section);
+  line-height: 44px;
 }
 .reader-progress-toggle {
   position: absolute;
